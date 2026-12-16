@@ -12,7 +12,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -o CleanFeedFacebook-Android.zip -d project
+        run: |
+          ZIP_FILE=$(ls -1t *.zip | head -n 1)
+          echo "Unzipping: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d project
 
       - uses: actions/setup-java@v4
         with:
